@@ -28,7 +28,8 @@ impl<'a> EmailWriter<'a> {
     /// * `spaces` the number of spaces that must be written before
     ///   the next write.
     /// * `can_go_to_new_line_now` is whether the current line can
-    ///   be wrapped now or not.
+    ///   be wrapped now or not. A line that nothing was written to
+    ///   can't be: it would be left empty, which ends the headers.
     pub fn new(
         writer: &'a mut dyn Write,
         line_len: usize,
@@ -39,7 +40,7 @@ impl<'a> EmailWriter<'a> {
             writer,
             line_len,
             spaces,
-            can_go_to_new_line_now,
+            can_go_to_new_line_now: can_go_to_new_line_now && line_len != 0,
             line_is_white_space: line_len == 0,
         }
     }
@@ -201,7 +202,7 @@ impl Write for FoldingEmailWriter<'_, '_> {
 
 #[cfg(test)]
 mod tests {
-    use alloc::borrow::ToOwned;
+    use alloc::{borrow::ToOwned, string::String};
 
     use pretty_assertions::assert_eq;
 
@@ -398,6 +399,29 @@ mod tests {
             concat!(
                 "Subject: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\r\n",
                 " \t BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+            )
+        );
+    }
+
+    #[test]
+    fn empty_line_is_not_folded() {
+        let mut s = String::new();
+
+        {
+            let mut w = EmailWriter::new(&mut s, 0, 1, true);
+            w.folding()
+                .write_str(
+                    "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA BBB",
+                )
+                .unwrap();
+        }
+
+        // Folding before the first word would leave an empty line behind
+        assert_eq!(
+            s,
+            concat!(
+                " AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\r\n",
+                " BBB",
             )
         );
     }
