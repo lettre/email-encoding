@@ -4,6 +4,7 @@ use core::ops::Deref;
 
 pub mod base64;
 mod chooser;
+pub mod crlf;
 
 /// A possible email `Content-Transfer-Encoding`
 #[derive(Debug, Copy, Clone, PartialEq, Eq, Hash)]

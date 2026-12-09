@@ -14,7 +14,9 @@ Implemented RFCs:
 
 * [RFC 2047]
 * [RFC 2231]
+* [RFC 5322] CRLF line endings
 
 [lettre]: https://crates.io/crates/lettre
 [RFC 2047]: https://datatracker.ietf.org/doc/html/rfc2047
 [RFC 2231]: https://datatracker.ietf.org/doc/html/rfc2231
+[RFC 5322]: https://datatracker.ietf.org/doc/html/rfc5322
