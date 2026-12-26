@@ -5,7 +5,7 @@ on: [push, pull_request]
 jobs:
   fmt:
     name: rustfmt / stable
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
 
     steps:
       - uses: actions/checkout@v7
@@ -19,7 +19,7 @@ jobs:
 
   clippy:
     name: clippy / stable
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
 
     steps:
       - uses: actions/checkout@v7
@@ -33,7 +33,7 @@ jobs:
 
   test:
     name: test / ${{ matrix.name }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
 
     strategy:
       matrix:
@@ -62,7 +62,7 @@ jobs:
 
   coverage:
     name: coverage / stable
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7
 
