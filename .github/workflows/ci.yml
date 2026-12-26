@@ -117,14 +117,12 @@ jobs:
             coverage-${{ runner.arch }}-
 
       - name: Install cargo-tarpaulin
-        run: |
-          LINK="https://github.com/xd009642/tarpaulin/releases/download/0.35.2/cargo-tarpaulin-x86_64-unknown-linux-gnu.tar.gz"
-          curl -L --output tarpaulin.tar.gz "$LINK"
-          tar -xzvf tarpaulin.tar.gz
-          chmod +x cargo-tarpaulin
+        uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-tarpaulin@0.35.2
 
       - name: Run cargo-tarpaulin
-        run: ./cargo-tarpaulin tarpaulin --out Xml
+        run: cargo tarpaulin --out Xml
 
       - name: Upload to codecov.io
         uses: codecov/codecov-action@v5
